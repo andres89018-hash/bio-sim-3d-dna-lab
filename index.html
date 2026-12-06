@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bio-Sim 3D — Laboratorio de ADN y Transcripción a ARNm</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <div id="stage-wrap" class="stage-wrap">
+        <canvas id="scene"></canvas>
+
+        <header class="hud-top">
+          <div class="brand-pill">
+            <span class="dot"></span>
+            <strong>Bio-Sim 3D: ADN → ARNm</strong>
+          </div>
+          <div class="top-actions">
+            <button id="btn-reel" class="btn btn-ghost" type="button" title="Alternar marco vertical 9:16 para grabar Reels">
+              Modo Reel 9:16
+            </button>
+            <button id="btn-panel" class="btn btn-ghost" type="button">
+              Guía científica
+            </button>
+          </div>
+        </header>
+
+        <div id="status-banner" class="status-banner">
+          Doble hélice en equilibrio · Arrastra para rotar, rueda para zoom.
+        </div>
+
+        <div class="controls-bar" id="controls-bar">
+          <button id="btn-play" class="btn btn-primary" type="button">Pausar</button>
+          <button id="btn-transcribe" class="btn btn-accent" type="button">Transcribir a ARNm</button>
+          <button id="btn-mutate" class="btn btn-danger" type="button">Introducir Mutación Puntual</button>
+          <button id="btn-reset" class="btn btn-ghost" type="button">Restaurar ADN</button>
+          <label class="speed-control">
+            <span>Velocidad <strong id="speed-val">1.0x</strong></span>
+            <input id="speed-slider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+          </label>
+        </div>
+      </div>
+
+      <aside id="info-panel" class="info-panel">
+        <div class="panel-header">
+          <h2>Guía paso a paso</h2>
+          <button id="btn-close-panel" class="btn-icon" type="button" aria-label="Cerrar panel">✕</button>
+        </div>
+
+        <section class="card">
+          <h3>Leyenda de bases</h3>
+          <div class="legend-grid">
+            <span><i class="swatch sw-a"></i><b>A</b> Adenina (2 enlaces H)</span>
+            <span><i class="swatch sw-t"></i><b>T</b> Timina (2 enlaces H)</span>
+            <span><i class="swatch sw-c"></i><b>C</b> Citosina (3 enlaces H)</span>
+            <span><i class="swatch sw-g"></i><b>G</b> Guanina (3 enlaces H)</span>
+            <span><i class="swatch sw-u"></i><b>U</b> Uracilo (solo ARNm)</span>
+            <span><i class="swatch sw-m"></i><b>Mut</b> Mutación puntual</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Secuencia activa</h3>
+          <div class="seq-box">
+            <div><span class="seq-label">ADN 5'→3'</span> <code id="seq-coding"></code></div>
+            <div><span class="seq-label">Molde 3'→5'</span> <code id="seq-template"></code></div>
+            <div><span class="seq-label">ARNm 5'→3'</span> <code id="seq-mrna"></code></div>
+          </div>
+          <p id="mutation-readout" class="mutation-note">Sin mutaciones activas. Secuencia original intacta.</p>
+        </section>
+
+        <section class="card">
+          <h3>1. Doble hélice y apareamiento</h3>
+          <p>
+            El ADN guarda instrucciones usando 4 letras: <b>A</b> siempre se empareja con <b>T</b> (2 puentes de hidrógeno)
+            y <b>C</b> siempre con <b>G</b> (3 puentes de hidrógeno). Los cilindros exteriores representan la columna de
+            azúcar-fosfato que protege el código.
+          </p>
+        </section>
+
+        <section class="card">
+          <h3>2. Transcripción a ARNm</h3>
+          <p>
+            Al pulsar <b>Transcribir a ARNm</b>, la doble hélice se abre localmente. Una enzima lee la hebra molde y
+            construye una copia portátil de <b>ARNm</b> cambiando la Timina (<b>T</b>) por Uracilo (<b>U</b>).
+          </p>
+        </section>
+
+        <section class="card">
+          <h3>3. Mutación puntual</h3>
+          <p>
+            Cambiar una sola letra puede ser <b>silencioso</b> (mismo aminoácido), de <b>cambio de sentido</b> (cambia un
+            aminoácido) o <b>sin sentido</b> (introduce un codón <b>STOP</b> prematuro).
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

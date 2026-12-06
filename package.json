@@ -1,0 +1,14 @@
+{
+  "name": "bio-sim-3d-dna-lab",
+  "version": "0.1.0",
+  "description": "Interactive 3D DNA Double Helix, mRNA Transcription & Point Mutation lab in Three.js (static Cloudflare Pages $0 deploy).",
+  "license": "Apache-2.0",
+  "author": "Andrés Valero",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
